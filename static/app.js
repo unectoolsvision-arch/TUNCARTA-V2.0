@@ -9,7 +9,10 @@ const I18N = {
     chooseColumn: "Choose a column", equalWeight: "Use equal weight", noCategory: "No category", noDate: "No date",
     sheetPreview: "Sheet preview", layerName: "Layer name", layerNamePlaceholder: "e.g. Incidents — Tunis",
     addToMap: "Add layer to map", overview: "SPATIAL OPERATIONS / OVERVIEW", dashboard: "Analysis dashboard",
-    localSession: "Local session", mappedRecords: "MAPPED RECORDS", visibleLayers: "Across visible layers",
+    localSession: "Local session", windowManager: "Windows", manageWindows: "Manage dashboard windows",
+    openAll: "Open all", closeAll: "Close all", mapWindow: "Heat map", layersWindow: "Map layers",
+    categoryWindow: "Category chart", timelineWindow: "Timeline chart", closeWindow: "Close window",
+    resizeWindow: "Resize window", mappedRecords: "MAPPED RECORDS", visibleLayers: "Across visible layers",
     activeLayers: "ACTIVE LAYERS", onMap: "Currently on map", highestIntensity: "HIGHEST INTENSITY",
     singlePoint: "Single mapped record", dataCoverage: "DATA COVERAGE", dateRange: "Date range in selection",
     geospatialView: "GEOSPATIAL VIEW", incidentHeatmap: "Incident heat map",
@@ -20,6 +23,20 @@ const I18N = {
     mapLayers: "Map layers", clearAll: "Clear all", noLayers: "Add a data layer to start exploring.",
     fusionHint: "Select two or more layers to combine their records into one map layer.",
     distribution: "DISTRIBUTION", categoryBreakdown: "Category breakdown", byRecords: "BY RECORDS",
+    analysisWindow: "Analysis", analysisTools: "Analysis & filters", stressTitle: "Highest-stress zone",
+    stressMethod: "Point density and average intensity at a fixed map resolution.",
+    stressEmpty: "Add visible points to identify a hotspot.", stressSummary: "{count} records · {share}% of the filtered total",
+    stressNoMatches: "No points match the current layer/filter selection.",
+    stressCoordinates: "Coordinates {lat}, {lng}", focusZone: "Focus zone", filters: "Filters",
+    filterHelp: "Enabled filters are combined (AND).",
+    addFilter: "Add filter", noFilters: "No filters added. Add one to refine the map.",
+    filterEnabled: "Filter on", filterDisabled: "Filter off", removeFilter: "Remove filter",
+    filterType: "Type / category", filterDate: "Date / time", filterIntensity: "Intensity", filterSource: "Layer",
+    filterEquals: "is", filterContains: "contains", filterAfter: "on or after", filterBefore: "on or before",
+    filterAtLeast: "at least", filterAtMost: "at most", filterValue: "Enter a value",
+    filterDateValue: "Choose date", filterNumberValue: "Enter a number",
+    noMatchesTitle: "No matching records", noMatchesText: "Change or disable a filter to restore map points.",
+    noVisibleLayersTitle: "No visible layers", noVisibleLayersText: "Turn on a layer in Map Contents to show points.",
     chartEmpty: "Add mapped data to see the breakdown.", temporalPattern: "TEMPORAL PATTERN",
     activityOverTime: "Activity over time", byMonth: "BY MONTH", timelineEmpty: "Map a date column to explore activity over time.",
     footerLocal: "TuniHeat · Local-first spatial analysis", osmAttribution: "Map tiles © OpenStreetMap contributors",
@@ -54,7 +71,10 @@ const I18N = {
     chooseColumn: "Choisir une colonne", equalWeight: "Poids uniforme", noCategory: "Sans catégorie", noDate: "Sans date",
     sheetPreview: "Aperçu de la feuille", layerName: "Nom du calque", layerNamePlaceholder: "ex. Incidents — Tunis",
     addToMap: "Ajouter au plan", overview: "OPÉRATIONS SPATIALES / APERÇU", dashboard: "Tableau d'analyse",
-    localSession: "Session locale", mappedRecords: "ENREGISTREMENTS CARTOGRAPHIÉS", visibleLayers: "Sur les calques visibles",
+    localSession: "Session locale", windowManager: "Fenêtres", manageWindows: "Gérer les fenêtres du tableau",
+    openAll: "Tout afficher", closeAll: "Tout masquer", mapWindow: "Carte thermique", layersWindow: "Calques",
+    categoryWindow: "Graphique par catégorie", timelineWindow: "Chronologie", closeWindow: "Fermer la fenêtre",
+    resizeWindow: "Redimensionner la fenêtre", mappedRecords: "ENREGISTREMENTS CARTOGRAPHIÉS", visibleLayers: "Sur les calques visibles",
     activeLayers: "CALQUES ACTIFS", onMap: "Actuellement sur la carte", highestIntensity: "INTENSITÉ MAXIMALE",
     singlePoint: "Enregistrement cartographié", dataCoverage: "COUVERTURE DES DONNÉES", dateRange: "Période sélectionnée",
     geospatialView: "VUE GÉOSPATIALE", incidentHeatmap: "Carte thermique des incidents",
@@ -65,6 +85,21 @@ const I18N = {
     mapLayers: "Calques cartographiques", clearAll: "Tout effacer", noLayers: "Ajoutez un calque pour commencer.",
     fusionHint: "Sélectionnez plusieurs calques pour fusionner leurs enregistrements.",
     distribution: "RÉPARTITION", categoryBreakdown: "Répartition par catégorie", byRecords: "PAR NOMBRE",
+    analysisWindow: "Analyse", analysisTools: "Analyse et filtres", stressTitle: "Zone la plus sensible",
+    stressMethod: "Densité des points et intensité moyenne à résolution cartographique fixe.",
+    stressEmpty: "Ajoutez des points visibles pour détecter une zone prioritaire.",
+    stressSummary: "{count} enregistrements · {share} % du total filtré",
+    stressNoMatches: "Aucun point ne correspond aux calques et filtres actuels.",
+    stressCoordinates: "Coordonnées {lat}, {lng}", focusZone: "Centrer la zone", filters: "Filtres",
+    filterHelp: "Les filtres actifs sont combinés (ET).",
+    addFilter: "Ajouter un filtre", noFilters: "Aucun filtre. Ajoutez-en un pour affiner la carte.",
+    filterEnabled: "Filtre actif", filterDisabled: "Filtre inactif", removeFilter: "Supprimer le filtre",
+    filterType: "Type / catégorie", filterDate: "Date / heure", filterIntensity: "Intensité", filterSource: "Calque",
+    filterEquals: "est", filterContains: "contient", filterAfter: "à partir du", filterBefore: "jusqu'au",
+    filterAtLeast: "au moins", filterAtMost: "au plus", filterValue: "Saisir une valeur",
+    filterDateValue: "Choisir une date", filterNumberValue: "Saisir un nombre",
+    noMatchesTitle: "Aucun résultat", noMatchesText: "Modifiez ou désactivez un filtre pour réafficher les points.",
+    noVisibleLayersTitle: "Aucun calque visible", noVisibleLayersText: "Activez un calque dans le contenu de la carte.",
     chartEmpty: "Ajoutez des données pour voir la répartition.", temporalPattern: "ÉVOLUTION TEMPORELLE",
     activityOverTime: "Activité dans le temps", byMonth: "PAR MOIS",
     timelineEmpty: "Associez une colonne de date pour explorer l'activité.",
@@ -102,7 +137,10 @@ const I18N = {
     chooseColumn: "اختر عموداً", equalWeight: "وزن متساوٍ", noCategory: "بدون فئة", noDate: "بدون تاريخ",
     sheetPreview: "معاينة الورقة", layerName: "اسم الطبقة", layerNamePlaceholder: "مثال: الحوادث — تونس",
     addToMap: "إضافة طبقة إلى الخريطة", overview: "العمليات المكانية / نظرة عامة", dashboard: "لوحة التحليل",
-    localSession: "جلسة محلية", mappedRecords: "السجلات المعروضة", visibleLayers: "في الطبقات الظاهرة",
+    localSession: "جلسة محلية", windowManager: "النوافذ", manageWindows: "إدارة نوافذ لوحة التحليل",
+    openAll: "إظهار الكل", closeAll: "إخفاء الكل", mapWindow: "الخريطة الحرارية", layersWindow: "الطبقات",
+    categoryWindow: "مخطط الفئات", timelineWindow: "المخطط الزمني", closeWindow: "إغلاق النافذة",
+    resizeWindow: "تغيير حجم النافذة", mappedRecords: "السجلات المعروضة", visibleLayers: "في الطبقات الظاهرة",
     activeLayers: "الطبقات النشطة", onMap: "المعروضة على الخريطة", highestIntensity: "أعلى شدة",
     singlePoint: "سجل واحد على الخريطة", dataCoverage: "تغطية البيانات", dateRange: "النطاق الزمني المحدد",
     geospatialView: "عرض جغرافي مكاني", incidentHeatmap: "خريطة حرارية للحوادث",
@@ -113,6 +151,21 @@ const I18N = {
     mapLayers: "طبقات الخريطة", clearAll: "مسح الكل", noLayers: "أضف طبقة بيانات لبدء التحليل.",
     fusionHint: "حدد طبقتين أو أكثر لدمج سجلاتها في طبقة واحدة.",
     distribution: "التوزيع", categoryBreakdown: "التوزيع حسب الفئة", byRecords: "حسب السجلات",
+    analysisWindow: "التحليل", analysisTools: "التحليل والتصفية", stressTitle: "المنطقة الأعلى ضغطاً",
+    stressMethod: "كثافة النقاط ومتوسط الشدة وفق دقة خرائط ثابتة.",
+    stressEmpty: "أضف نقاطاً ظاهرة لتحديد المنطقة الأعلى كثافة.",
+    stressSummary: "{count} سجل · {share}٪ من إجمالي النتائج المصفاة",
+    stressNoMatches: "لا توجد نقاط تطابق الطبقات وعوامل التصفية الحالية.",
+    stressCoordinates: "الإحداثيات {lat}، {lng}", focusZone: "التركيز على المنطقة", filters: "عوامل التصفية",
+    filterHelp: "تُطبّق عوامل التصفية المفعّلة معاً (و).",
+    addFilter: "إضافة عامل تصفية", noFilters: "لا توجد عوامل تصفية. أضف واحداً لتنقيح الخريطة.",
+    filterEnabled: "التصفية مفعلة", filterDisabled: "التصفية معطلة", removeFilter: "إزالة عامل التصفية",
+    filterType: "النوع / الفئة", filterDate: "التاريخ / الوقت", filterIntensity: "الشدة", filterSource: "الطبقة",
+    filterEquals: "يساوي", filterContains: "يحتوي على", filterAfter: "في هذا التاريخ أو بعده",
+    filterBefore: "في هذا التاريخ أو قبله", filterAtLeast: "على الأقل", filterAtMost: "على الأكثر",
+    filterValue: "أدخل قيمة", filterDateValue: "اختر تاريخاً", filterNumberValue: "أدخل رقماً",
+    noMatchesTitle: "لا توجد نتائج مطابقة", noMatchesText: "غيّر عامل تصفية أو عطّله لإظهار النقاط.",
+    noVisibleLayersTitle: "لا توجد طبقات ظاهرة", noVisibleLayersText: "فعّل طبقة من محتويات الخريطة لعرض النقاط.",
     chartEmpty: "أضف بيانات لرؤية التوزيع.", temporalPattern: "النمط الزمني",
     activityOverTime: "النشاط بمرور الوقت", byMonth: "حسب الشهر",
     timelineEmpty: "اربط عمود التاريخ لاستكشاف النشاط الزمني.",
@@ -152,7 +205,26 @@ const PALETTE_NAMES = ["red", "blue", "green", "black"];
 const state = {
   lang: "en", workbooks: [], layers: [], map: null, mapObjects: new Map(),
   mergeSelection: new Set(), styleOpen: new Set(), styleTimers: new Map(),
+  closedWindows: new Set(), resizeObserver: null, filters: [], nextFilterId: 1, filterTimer: null,
+  hotspot: null, hotspotOverlay: null,
   opacity: 1, toastTimer: null, apiReady: false
+};
+const DASHBOARD_WINDOWS = [
+  { id: "analysis", label: "analysisWindow" },
+  { id: "map", label: "mapWindow" },
+  { id: "layers", label: "layersWindow" },
+  { id: "category", label: "categoryWindow" },
+  { id: "timeline", label: "timelineWindow" }
+];
+const FILTER_FIELDS = [
+  { id: "category", label: "filterType", operators: ["equals", "contains"], input: "text" },
+  { id: "date", label: "filterDate", operators: ["after", "before"], input: "date" },
+  { id: "weight", label: "filterIntensity", operators: ["gte", "lte"], input: "number" },
+  { id: "source", label: "filterSource", operators: ["equals", "contains"], input: "text" }
+];
+const FILTER_OPERATORS = {
+  equals: "filterEquals", contains: "filterContains", after: "filterAfter",
+  before: "filterBefore", gte: "filterAtLeast", lte: "filterAtMost"
 };
 const $ = (selector) => document.querySelector(selector);
 const t = (key, vars = {}) => {
@@ -197,12 +269,173 @@ function applyTranslations() {
     const key = node.dataset.i18n;
     node.textContent = t(key);
   });
+  document.querySelectorAll("[data-i18n-title]").forEach((node) => { node.title = t(node.dataset.i18nTitle); });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((node) => {
+    node.setAttribute("aria-label", t(node.dataset.i18nAriaLabel));
+  });
   $("#layer-name").placeholder = t("layerNamePlaceholder");
   $("#workbook-select").options[0].textContent = t("selectWorkbook");
   $("#sheet-select").options[0].textContent = t("selectSheet");
   renderWorkbooks();
   renderLayers();
   renderCharts();
+  renderFilterList();
+  renderWindowManager();
+}
+
+function renderWindowManager() {
+  const list = $("#window-list");
+  if (!list) return;
+  list.innerHTML = DASHBOARD_WINDOWS.map(({ id, label }) => {
+    const checked = !state.closedWindows.has(id);
+    return `<label class="window-option"><input type="checkbox" data-window-toggle="${id}" ${checked ? "checked" : ""}><span>${t(label)}</span></label>`;
+  }).join("");
+  DASHBOARD_WINDOWS.forEach(({ id }) => {
+    const panel = document.getElementById(`window-${id}`);
+    if (panel) panel.classList.toggle("window-hidden", state.closedWindows.has(id));
+  });
+}
+
+function renderFilterList() {
+  const list = $("#filter-list");
+  if (!list) return;
+  if (!state.filters.length) {
+    list.innerHTML = `<span class="filter-empty">${t("noFilters")}</span>`;
+    return;
+  }
+  list.innerHTML = state.filters.map((filter) => {
+    const field = FILTER_FIELDS.find((item) => item.id === filter.field) || FILTER_FIELDS[0];
+    const valueListId = `filter-values-${filter.id}`;
+    const suggestions = field.input === "text"
+      ? [...new Set(state.layers.filter((layer) => layer.visible).flatMap((layer) => layer.points.map((point) =>
+        String(field.id === "source" ? point.source || layer.name : point.category || "Uncategorised")
+      )).filter(Boolean))].sort().slice(0, 200)
+      : [];
+    return `<div class="filter-row" data-filter-row="${filter.id}">
+      <label class="filter-enabled"><input type="checkbox" data-filter-enabled="${filter.id}" ${filter.enabled ? "checked" : ""}><span>${t(filter.enabled ? "filterEnabled" : "filterDisabled")}</span></label>
+      <select class="filter-select" data-filter-field="${filter.id}" aria-label="${t("filters")}">${FILTER_FIELDS.map((item) => `<option value="${item.id}" ${filter.field === item.id ? "selected" : ""}>${t(item.label)}</option>`).join("")}</select>
+      <select class="filter-select filter-operator" data-filter-operator="${filter.id}" aria-label="${t(field.label)}">${field.operators.map((operator) => `<option value="${operator}" ${filter.operator === operator ? "selected" : ""}>${t(FILTER_OPERATORS[operator])}</option>`).join("")}</select>
+      <span class="filter-value-wrap"><input class="filter-value" type="${field.input}" ${field.input === "number" ? 'min="0" step="any"' : ""} ${field.input === "text" ? `list="${valueListId}"` : ""} value="${safeText(filter.value)}" data-filter-value="${filter.id}" placeholder="${t(field.input === "date" ? "filterDateValue" : field.input === "number" ? "filterNumberValue" : "filterValue")}" aria-label="${t(field.label)}">${field.input === "text" ? `<datalist id="${valueListId}">${suggestions.map((value) => `<option value="${safeText(value)}"></option>`).join("")}</datalist>` : ""}</span>
+      <button class="filter-remove" type="button" data-filter-remove="${filter.id}" aria-label="${t("removeFilter")}" title="${t("removeFilter")}">×</button>
+    </div>`;
+  }).join("");
+  list.querySelectorAll("[data-filter-enabled]").forEach((input) => {
+    input.addEventListener("change", () => {
+      const filter = state.filters.find((item) => item.id === Number(input.dataset.filterEnabled));
+      if (filter) {
+        filter.enabled = input.checked;
+        input.nextElementSibling.textContent = t(filter.enabled ? "filterEnabled" : "filterDisabled");
+        renderFilteredData();
+      }
+    });
+  });
+  list.querySelectorAll("[data-filter-field]").forEach((select) => {
+    select.addEventListener("change", () => {
+      const filter = state.filters.find((item) => item.id === Number(select.dataset.filterField));
+      if (!filter) return;
+      const field = FILTER_FIELDS.find((item) => item.id === select.value);
+      filter.field = field.id;
+      filter.operator = field.operators[0];
+      filter.value = "";
+      renderFilterList();
+      renderFilteredData();
+    });
+  });
+  list.querySelectorAll("[data-filter-operator]").forEach((select) => {
+    select.addEventListener("change", () => {
+      const filter = state.filters.find((item) => item.id === Number(select.dataset.filterOperator));
+      if (filter) { filter.operator = select.value; renderFilteredData(); }
+    });
+  });
+  list.querySelectorAll("[data-filter-value]").forEach((input) => {
+    input.addEventListener("input", () => {
+      const filter = state.filters.find((item) => item.id === Number(input.dataset.filterValue));
+      if (filter) { filter.value = input.value; scheduleFilteredRender(); }
+    });
+  });
+  list.querySelectorAll("[data-filter-remove]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.filters = state.filters.filter((item) => item.id !== Number(button.dataset.filterRemove));
+      renderFilterList();
+      renderFilteredData();
+    });
+  });
+}
+
+function renderFilteredData() {
+  const points = visiblePoints();
+  const hasVisibleLayer = state.layers.some((layer) => layer.visible);
+  const mapEmpty = $("#map-empty");
+  mapEmpty.classList.toggle("hidden", points.length > 0);
+  if (!points.length && state.layers.length) {
+    const titleKey = hasVisibleLayer ? "noMatchesTitle" : "noVisibleLayersTitle";
+    const textKey = hasVisibleLayer ? "noMatchesText" : "noVisibleLayersText";
+    mapEmpty.querySelector("strong").textContent = t(titleKey);
+    mapEmpty.querySelector("span").textContent = t(textKey);
+  } else {
+    mapEmpty.querySelector("strong").textContent = t("mapEmptyTitle");
+    mapEmpty.querySelector("span").textContent = t("mapEmptyText");
+  }
+  redrawMap();
+  updateMetrics(points);
+  renderCharts(points);
+  renderStressZone(points);
+}
+
+function scheduleFilteredRender() {
+  clearTimeout(state.filterTimer);
+  state.filterTimer = setTimeout(renderFilteredData, 160);
+}
+
+function setWindowVisibility(id, isVisible) {
+  if (!DASHBOARD_WINDOWS.some((item) => item.id === id)) return;
+  if (isVisible) state.closedWindows.delete(id);
+  else state.closedWindows.add(id);
+  renderWindowManager();
+  if (isVisible && id === "map") {
+    setTimeout(() => {
+      redrawMap();
+      invalidateMapSize();
+      renderCharts();
+      renderStressZone();
+    }, 100);
+  } else if (isVisible && (id === "category" || id === "timeline")) {
+    renderCharts();
+  }
+}
+
+function bindWindowResizing() {
+  document.querySelectorAll("[data-resize-handle]").forEach((handle) => {
+    handle.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      const panel = handle.closest(".window-panel");
+      const start = panel.getBoundingClientRect();
+      const startX = event.clientX;
+      const startY = event.clientY;
+      const minWidth = panel.dataset.windowId === "map" ? 360 : 240;
+      const minHeight = panel.dataset.windowId === "map" ? 420 : 205;
+      handle.setPointerCapture(event.pointerId);
+      panel.classList.add("is-resizing");
+
+      const resize = (moveEvent) => {
+        const availableWidth = Math.min(panel.parentElement.clientWidth, window.innerWidth - 32);
+        const availableHeight = Math.max(minHeight, window.innerHeight * 0.85);
+        const effectiveMinWidth = Math.min(minWidth, availableWidth);
+        panel.style.width = `${Math.max(effectiveMinWidth, Math.min(availableWidth, start.width + moveEvent.clientX - startX))}px`;
+        panel.style.height = `${Math.max(minHeight, Math.min(availableHeight, start.height + moveEvent.clientY - startY))}px`;
+        if (panel.dataset.windowId === "map") invalidateMapSize();
+      };
+      const finish = () => {
+        handle.removeEventListener("pointermove", resize);
+        handle.removeEventListener("pointerup", finish);
+        handle.removeEventListener("pointercancel", finish);
+        panel.classList.remove("is-resizing");
+      };
+      handle.addEventListener("pointermove", resize);
+      handle.addEventListener("pointerup", finish);
+      handle.addEventListener("pointercancel", finish);
+    });
+  });
 }
 
 function initMap() {
@@ -216,7 +449,13 @@ function initMap() {
     maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(state.map);
   state.map.on("zoomend", () => { $("#zoom-indicator").textContent = `Z ${state.map.getZoom()}`; });
-  setTimeout(() => state.map.invalidateSize(), 100);
+  setTimeout(invalidateMapSize, 100);
+}
+
+function invalidateMapSize() {
+  const stage = $("#map-stage");
+  if (!state.map || !stage || stage.clientWidth < 1 || stage.clientHeight < 1) return;
+  state.map.invalidateSize({ pan: false });
 }
 
 function safeText(value) {
@@ -415,7 +654,6 @@ async function refreshLayers() {
 function renderLayers() {
   const container = $("#layer-list");
   $("#layer-total").textContent = String(state.layers.length);
-  const visible = state.layers.filter((layer) => layer.visible);
   $("#fuse-button").disabled = state.mergeSelection.size < 2;
   if (!state.layers.length) {
     container.className = "layer-list empty-note";
@@ -468,10 +706,8 @@ function renderLayers() {
     container.querySelectorAll("[data-up]").forEach((button) => button.addEventListener("click", () => moveLayer(Number(button.dataset.up), -1)));
     container.querySelectorAll("[data-down]").forEach((button) => button.addEventListener("click", () => moveLayer(Number(button.dataset.down), 1)));
   }
-  $("#map-empty").classList.toggle("hidden", visible.length > 0);
-  redrawMap();
-  updateMetrics();
-  renderCharts();
+  renderFilterList();
+  renderFilteredData();
 }
 
 async function toggleLayer(layerId) {
@@ -572,12 +808,18 @@ function redrawMap() {
   if (!state.map) return;
   state.mapObjects.forEach((object) => state.map.removeLayer(object));
   state.mapObjects.clear();
+  const stage = $("#map-stage");
+  if (!stage || stage.clientWidth < 1 || stage.clientHeight < 1) return;
   const visible = state.layers.filter((layer) => layer.visible);
   visible.forEach((layer) => {
+    const points = filterPoints(layer.points.map((point) => ({
+      ...point, source: point.source || layer.name, layerId: layer.id
+    })));
+    if (!points.length) return;
     const style = { ...DEFAULT_LAYER_STYLE, ...layer.style };
     const palette = PALETTES[style.palette] || PALETTES.red;
-    const maxWeight = layer.points.reduce((maximum, point) => Math.max(maximum, Number(point.weight) || 1), 1);
-    const heatPoints = layer.points.map((point) => [
+    const maxWeight = points.reduce((maximum, point) => Math.max(maximum, Number(point.weight) || 1), 1);
+    const heatPoints = points.map((point) => [
       Number(point.lat), Number(point.lng),
       Math.max(0.16, Math.min(1, (Number(point.weight) || 1) / maxWeight))
     ]);
@@ -589,7 +831,7 @@ function redrawMap() {
         gradient: { 0.2: palette.low, 0.55: palette.mid, 1: palette.high }
       });
     } else {
-      overlay = L.layerGroup(layer.points.map((point) => L.circleMarker([point.lat, point.lng], {
+      overlay = L.layerGroup(points.map((point) => L.circleMarker([point.lat, point.lng], {
         radius: Math.max(3, style.radius / 4) + Math.min(Number(point.weight) || 1, 10), color: palette.high,
         fillColor: palette.mid, fillOpacity: state.opacity * style.opacity / 100 * .55, weight: 1
       }).bindPopup(`<strong>${safeText(layer.name)}</strong><br>${safeText(point.category)} · ${safeText(point.date)}`)));
@@ -599,15 +841,49 @@ function redrawMap() {
   });
 }
 
-function visiblePoints() {
-  return state.layers.filter((layer) => layer.visible).flatMap((layer) => layer.points);
+function filterPoints(points) {
+  const activeFilters = state.filters.filter((filter) => filter.enabled && String(filter.value).trim());
+  if (!activeFilters.length) return points;
+  return points.filter((point) => activeFilters.every((filter) => {
+    const value = String(filter.value).trim();
+    if (filter.field === "category" || filter.field === "source") {
+      const actual = String(point[filter.field] || "").toLocaleLowerCase();
+      const expected = value.toLocaleLowerCase();
+      return filter.operator === "contains" ? actual.includes(expected) : actual === expected;
+    }
+    if (filter.field === "date") {
+      const actual = parseDate(point.date);
+      const expected = parseDate(value);
+      if (!actual || !expected) return false;
+      if (filter.operator === "after") return actual >= expected;
+      const endOfDay = new Date(expected);
+      endOfDay.setHours(23, 59, 59, 999);
+      return actual <= endOfDay;
+    }
+    if (filter.field === "weight") {
+      const actual = Number(point.weight);
+      const expected = Number(value);
+      if (!Number.isFinite(actual) || !Number.isFinite(expected)) return false;
+      return filter.operator === "gte" ? actual >= expected : actual <= expected;
+    }
+    return true;
+  }));
 }
 
-function updateMetrics() {
-  const layers = state.layers.filter((layer) => layer.visible);
-  const points = layers.flatMap((layer) => layer.points);
+function hasActiveFilters() {
+  return state.filters.some((filter) => filter.enabled && String(filter.value).trim());
+}
+
+function visiblePoints() {
+  return filterPoints(state.layers.filter((layer) => layer.visible).flatMap((layer) =>
+    layer.points.map((point) => ({ ...point, source: point.source || layer.name, layerId: layer.id }))
+  ));
+}
+
+function updateMetrics(points = visiblePoints()) {
+  const layers = new Set(points.map((point) => point.layerId));
   $("#metric-records").textContent = points.length.toLocaleString();
-  $("#metric-layers").textContent = String(layers.length);
+  $("#metric-layers").textContent = String(layers.size);
   $("#metric-intensity").textContent = points.length
     ? points.reduce((maximum, point) => Math.max(maximum, Number(point.weight) || 1), 0).toLocaleString(undefined, { maximumFractionDigits: 1 })
     : "—";
@@ -615,6 +891,63 @@ function updateMetrics() {
   $("#metric-coverage").textContent = dates.length
     ? `${dates[0].toLocaleDateString(undefined, { month: "short", year: "2-digit" })} – ${dates.at(-1).toLocaleDateString(undefined, { month: "short", year: "2-digit" })}`
     : "—";
+}
+
+function renderStressZone(points = visiblePoints()) {
+  if (state.hotspotOverlay && state.map) state.map.removeLayer(state.hotspotOverlay);
+  state.hotspotOverlay = null;
+  if (!points.length) {
+    state.hotspot = null;
+    $("#stress-count").textContent = "—";
+    $("#stress-summary").textContent = t(state.layers.length ? "stressNoMatches" : "stressEmpty");
+    $("#stress-coordinates").textContent = "";
+    $("#focus-zone-button").classList.add("hidden");
+    return;
+  }
+  const groups = new Map();
+  const analysisZoom = 13;
+  const cellSize = 64;
+  points.forEach((point) => {
+    const projected = state.map
+      ? state.map.project([Number(point.lat), Number(point.lng)], analysisZoom)
+      : { x: Number(point.lng) * 1000, y: Number(point.lat) * 1000 };
+    const key = `${Math.floor(projected.x / cellSize)}:${Math.floor(projected.y / cellSize)}`;
+    const group = groups.get(key) || { count: 0, weight: 0, lat: 0, lng: 0 };
+    group.count += 1;
+    group.weight += Math.max(0.1, Number(point.weight) || 1);
+    group.lat += Number(point.lat);
+    group.lng += Number(point.lng);
+    groups.set(key, group);
+  });
+  const hotspot = [...groups.values()].sort((a, b) => {
+    const scoreA = a.count * Math.log2(1 + a.weight / a.count);
+    const scoreB = b.count * Math.log2(1 + b.weight / b.count);
+    return scoreB - scoreA || b.count - a.count;
+  })[0];
+  hotspot.lat /= hotspot.count;
+  hotspot.lng /= hotspot.count;
+  state.hotspot = hotspot;
+  const shareValue = hotspot.count / points.length * 100;
+  const share = shareValue < 0.01 ? "<0.01" : shareValue.toFixed(2);
+  $("#stress-count").textContent = hotspot.count.toLocaleString();
+  $("#stress-summary").textContent = t("stressSummary", { count: hotspot.count.toLocaleString(), share });
+  $("#stress-coordinates").textContent = t("stressCoordinates", {
+    lat: hotspot.lat.toFixed(4), lng: hotspot.lng.toFixed(4)
+  });
+  $("#focus-zone-button").classList.remove("hidden");
+  const mapStage = $("#map-stage");
+  if (state.map && mapStage && mapStage.clientWidth > 0 && mapStage.clientHeight > 0) {
+    state.hotspotOverlay = L.circle([hotspot.lat, hotspot.lng], {
+      radius: 600, color: "#ff5148", weight: 2, fillColor: "#ff4038",
+      fillOpacity: 0.13, dashArray: "5 5", interactive: false
+    }).addTo(state.map);
+  }
+}
+
+function focusHotspot() {
+  if (!state.map || !state.hotspot) return;
+  const zoom = Math.max(13, state.map.getZoom());
+  state.map.flyTo([state.hotspot.lat, state.hotspot.lng], zoom);
 }
 
 function parseDate(value) {
@@ -643,6 +976,7 @@ function drawCategoryChart(points) {
   points.forEach((point) => counts.set(point.category || "Uncategorised", (counts.get(point.category || "Uncategorised") || 0) + 1));
   const entries = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
   const empty = $("#category-empty");
+  empty.textContent = !points.length && hasActiveFilters() ? t("noMatchesText") : t("chartEmpty");
   empty.classList.toggle("hidden", entries.length > 0);
   const legend = $("#category-legend");
   if (!entries.length) { legend.innerHTML = ""; return; }
@@ -687,7 +1021,9 @@ function drawTimeline(points) {
     buckets.set(key, (buckets.get(key) || 0) + 1);
   });
   const entries = [...buckets.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(-12);
-  $("#timeline-empty").classList.toggle("hidden", entries.length > 0);
+  const empty = $("#timeline-empty");
+  empty.textContent = !points.length && hasActiveFilters() ? t("noMatchesText") : t("timelineEmpty");
+  empty.classList.toggle("hidden", entries.length > 0);
   if (!entries.length) return;
   const max = entries.reduce((maximum, item) => Math.max(maximum, item[1]), 1);
   const pad = { left: 21, right: 9, top: 10, bottom: 23 };
@@ -723,8 +1059,7 @@ function drawTimeline(points) {
   });
 }
 
-function renderCharts() {
-  const points = visiblePoints();
+function renderCharts(points = visiblePoints()) {
   drawCategoryChart(points);
   drawTimeline(points);
 }
@@ -761,6 +1096,46 @@ function bindEvents() {
   $("#fuse-button").addEventListener("click", fuseSelected);
   $("#clear-layers-button").addEventListener("click", clearLayers);
   $("#fit-button").addEventListener("click", fitMap);
+  $("#add-filter-button").addEventListener("click", () => {
+    state.filters.push({
+      id: state.nextFilterId++, field: "category", operator: "equals", value: "", enabled: true
+    });
+    renderFilterList();
+  });
+  $("#focus-zone-button").addEventListener("click", focusHotspot);
+  $("#window-manager-button").addEventListener("click", () => {
+    const menu = $("#window-manager-menu");
+    const isOpen = menu.classList.toggle("hidden");
+    $("#window-manager-button").setAttribute("aria-expanded", String(!isOpen));
+  });
+  $("#open-all-windows").addEventListener("click", () => {
+    state.closedWindows.clear();
+    renderWindowManager();
+    setTimeout(() => {
+      redrawMap();
+      invalidateMapSize();
+      renderCharts();
+      renderStressZone();
+    }, 100);
+  });
+  $("#close-all-windows").addEventListener("click", () => {
+    DASHBOARD_WINDOWS.forEach(({ id }) => state.closedWindows.add(id));
+    renderWindowManager();
+  });
+  $("#window-list").addEventListener("change", (event) => {
+    const toggle = event.target.closest("[data-window-toggle]");
+    if (toggle) setWindowVisibility(toggle.dataset.windowToggle, toggle.checked);
+  });
+  document.querySelectorAll("[data-close-window]").forEach((button) => {
+    button.addEventListener("click", () => setWindowVisibility(button.dataset.closeWindow, false));
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".window-manager")) {
+      $("#window-manager-menu").classList.add("hidden");
+      $("#window-manager-button").setAttribute("aria-expanded", "false");
+    }
+  });
+  bindWindowResizing();
   $("#opacity-slider").addEventListener("input", (event) => {
     state.opacity = Number(event.target.value) / 100;
     $("#opacity-label").textContent = `${event.target.value}%`;
@@ -770,7 +1145,21 @@ function bindEvents() {
     state.lang = event.target.value;
     applyTranslations();
   });
-  window.addEventListener("resize", renderCharts);
+  window.addEventListener("resize", () => {
+    invalidateMapSize();
+    renderCharts();
+  });
+  if ("ResizeObserver" in window) {
+    state.resizeObserver = new ResizeObserver((entries) => {
+      let chartResized = false;
+      entries.forEach(({ target }) => {
+        if (target.id === "map-stage") invalidateMapSize();
+        else if (target.classList.contains("chart-box")) chartResized = true;
+      });
+      if (chartResized) renderCharts();
+    });
+    document.querySelectorAll("#map-stage, .chart-box").forEach((element) => state.resizeObserver.observe(element));
+  }
 }
 
 async function init() {

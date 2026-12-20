@@ -9,6 +9,10 @@ A local-first, full-stack geospatial analysis dashboard for importing spreadshee
 
 ## Run locally
 
+On Windows, double-click `start-server.bat`. It creates the virtual environment and installs requirements if needed, then starts the server.
+
+Or run manually in PowerShell:
+
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -23,6 +27,9 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The server binds to loopbac
 - Choose the row containing column titles and map latitude, longitude, optional intensity, category, and date columns.
 - Add, show/hide, reorder, remove, and fuse map layers on one shared map viewport.
 - Customize each layer's opacity, red/blue/green/black colour ramp, heat radius, and blur; styling is persisted locally.
+- Filter the map, metrics, and charts by type/category, date, intensity, or source layer. Add multiple filters, turn each on or off, and combine active filters.
+- Identify and focus the densest filtered area; the hotspot is an estimate based on point density and average intensity at a fixed map resolution, not an official risk assessment.
+- Resize and close dashboard panels individually, or manage all panels from the Windows menu.
 - Explore incident totals, category breakdowns, and a time-series chart.
 - Switch the interface between English, French, and Arabic (RTL).
 - Data is processed and stored locally. OSM tiles and Leaflet are currently fetched from the internet; replace the tile URL and vendor Leaflet locally when offline map support is added.
