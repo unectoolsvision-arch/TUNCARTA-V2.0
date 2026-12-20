@@ -10,6 +10,7 @@ const I18N = {
     sheetPreview: "Sheet preview", layerName: "Layer name", layerNamePlaceholder: "e.g. Incidents — Tunis",
     addToMap: "Add layer to map", overview: "SPATIAL OPERATIONS / OVERVIEW", dashboard: "Analysis dashboard",
     localSession: "Local session", windowManager: "Windows", manageWindows: "Manage dashboard windows",
+    dashboardPanels: "Dashboard panels", summaryMetrics: "Summary metrics", resizeDock: "Resize side panel",
     openAll: "Open all", closeAll: "Close all", mapWindow: "Heat map", layersWindow: "Map layers",
     categoryWindow: "Category chart", timelineWindow: "Timeline chart", closeWindow: "Close window",
     resizeWindow: "Resize window", mappedRecords: "MAPPED RECORDS", visibleLayers: "Across visible layers",
@@ -72,6 +73,7 @@ const I18N = {
     sheetPreview: "Aperçu de la feuille", layerName: "Nom du calque", layerNamePlaceholder: "ex. Incidents — Tunis",
     addToMap: "Ajouter au plan", overview: "OPÉRATIONS SPATIALES / APERÇU", dashboard: "Tableau d'analyse",
     localSession: "Session locale", windowManager: "Fenêtres", manageWindows: "Gérer les fenêtres du tableau",
+    dashboardPanels: "Panneaux du tableau", summaryMetrics: "Indicateurs clés", resizeDock: "Redimensionner le panneau latéral",
     openAll: "Tout afficher", closeAll: "Tout masquer", mapWindow: "Carte thermique", layersWindow: "Calques",
     categoryWindow: "Graphique par catégorie", timelineWindow: "Chronologie", closeWindow: "Fermer la fenêtre",
     resizeWindow: "Redimensionner la fenêtre", mappedRecords: "ENREGISTREMENTS CARTOGRAPHIÉS", visibleLayers: "Sur les calques visibles",
@@ -138,6 +140,7 @@ const I18N = {
     sheetPreview: "معاينة الورقة", layerName: "اسم الطبقة", layerNamePlaceholder: "مثال: الحوادث — تونس",
     addToMap: "إضافة طبقة إلى الخريطة", overview: "العمليات المكانية / نظرة عامة", dashboard: "لوحة التحليل",
     localSession: "جلسة محلية", windowManager: "النوافذ", manageWindows: "إدارة نوافذ لوحة التحليل",
+    dashboardPanels: "لوحات التحليل", summaryMetrics: "المؤشرات الرئيسية", resizeDock: "تغيير حجم اللوحة الجانبية",
     openAll: "إظهار الكل", closeAll: "إخفاء الكل", mapWindow: "الخريطة الحرارية", layersWindow: "الطبقات",
     categoryWindow: "مخطط الفئات", timelineWindow: "المخطط الزمني", closeWindow: "إغلاق النافذة",
     resizeWindow: "تغيير حجم النافذة", mappedRecords: "السجلات المعروضة", visibleLayers: "في الطبقات الظاهرة",
@@ -210,6 +213,7 @@ const state = {
   opacity: 1, toastTimer: null, apiReady: false
 };
 const DASHBOARD_WINDOWS = [
+  { id: "metrics", label: "summaryMetrics" },
   { id: "analysis", label: "analysisWindow" },
   { id: "map", label: "mapWindow" },
   { id: "layers", label: "layersWindow" },
@@ -294,6 +298,11 @@ function renderWindowManager() {
     const panel = document.getElementById(`window-${id}`);
     if (panel) panel.classList.toggle("window-hidden", state.closedWindows.has(id));
   });
+  const layout = $("#dashboard-layout");
+  if (layout) {
+    layout.classList.toggle("dock-empty", !DASHBOARD_WINDOWS.some(({ id }) => id !== "map" && !state.closedWindows.has(id)));
+    layout.classList.toggle("map-hidden", state.closedWindows.has("map"));
+  }
 }
 
 function renderFilterList() {
@@ -404,6 +413,49 @@ function setWindowVisibility(id, isVisible) {
   }
 }
 
+function setDockWidth(width) {
+  const layout = $("#dashboard-layout");
+  const splitter = $("#dock-splitter");
+  const maxWidth = Math.max(280, Math.min(520, layout.clientWidth - 360 - splitter.offsetWidth - 24));
+  const minWidth = Math.min(280, maxWidth);
+  const nextWidth = Math.round(Math.max(minWidth, Math.min(maxWidth, width)));
+  layout.style.setProperty("--dock-width", `${nextWidth}px`);
+  splitter.setAttribute("aria-valuemin", String(minWidth));
+  splitter.setAttribute("aria-valuemax", String(maxWidth));
+  splitter.setAttribute("aria-valuenow", String(nextWidth));
+  invalidateMapSize();
+  renderCharts();
+}
+
+function bindDockResizing() {
+  const splitter = $("#dock-splitter");
+  splitter.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    const startX = event.clientX;
+    const startWidth = $("#dashboard-dock").getBoundingClientRect().width;
+    splitter.setPointerCapture(event.pointerId);
+    const resize = (moveEvent) => {
+      const direction = state.lang === "ar" ? 1 : -1;
+      setDockWidth(startWidth + (moveEvent.clientX - startX) * direction);
+    };
+    const finish = () => {
+      splitter.removeEventListener("pointermove", resize);
+      splitter.removeEventListener("pointerup", finish);
+      splitter.removeEventListener("pointercancel", finish);
+    };
+    splitter.addEventListener("pointermove", resize);
+    splitter.addEventListener("pointerup", finish);
+    splitter.addEventListener("pointercancel", finish);
+  });
+  splitter.addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    const direction = state.lang === "ar" ? 1 : -1;
+    const change = event.key === "ArrowRight" ? direction : -direction;
+    setDockWidth($("#dashboard-dock").getBoundingClientRect().width + change * 16);
+  });
+}
+
 function bindWindowResizing() {
   document.querySelectorAll("[data-resize-handle]").forEach((handle) => {
     handle.addEventListener("pointerdown", (event) => {
@@ -412,18 +464,25 @@ function bindWindowResizing() {
       const start = panel.getBoundingClientRect();
       const startX = event.clientX;
       const startY = event.clientY;
+      const isMap = panel.dataset.windowId === "map";
+      const canResizeDockFromMap = isMap && $("#dock-splitter").offsetWidth > 0;
+      const startDockWidth = $("#dashboard-dock").getBoundingClientRect().width;
       const minWidth = panel.dataset.windowId === "map" ? 360 : 240;
-      const minHeight = panel.dataset.windowId === "map" ? 420 : 205;
+      const minHeight = isMap ? 420 : 205;
       handle.setPointerCapture(event.pointerId);
       panel.classList.add("is-resizing");
 
       const resize = (moveEvent) => {
+        const horizontalDelta = state.lang === "ar" ? startX - moveEvent.clientX : moveEvent.clientX - startX;
         const availableWidth = Math.min(panel.parentElement.clientWidth, window.innerWidth - 32);
         const availableHeight = Math.max(minHeight, window.innerHeight * 0.85);
-        const effectiveMinWidth = Math.min(minWidth, availableWidth);
-        panel.style.width = `${Math.max(effectiveMinWidth, Math.min(availableWidth, start.width + moveEvent.clientX - startX))}px`;
+        if (canResizeDockFromMap) setDockWidth(startDockWidth - horizontalDelta);
+        else {
+          const effectiveMinWidth = Math.min(minWidth, availableWidth);
+          panel.style.width = `${Math.max(effectiveMinWidth, Math.min(availableWidth, start.width + horizontalDelta))}px`;
+        }
         panel.style.height = `${Math.max(minHeight, Math.min(availableHeight, start.height + moveEvent.clientY - startY))}px`;
-        if (panel.dataset.windowId === "map") invalidateMapSize();
+        if (isMap) invalidateMapSize();
       };
       const finish = () => {
         handle.removeEventListener("pointermove", resize);
@@ -1103,6 +1162,7 @@ function bindEvents() {
     renderFilterList();
   });
   $("#focus-zone-button").addEventListener("click", focusHotspot);
+  bindDockResizing();
   $("#window-manager-button").addEventListener("click", () => {
     const menu = $("#window-manager-menu");
     const isOpen = menu.classList.toggle("hidden");

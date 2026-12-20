@@ -92,13 +92,7 @@
         </div>
       </header>
 
-      <section class="metrics-grid" aria-label="Summary metrics">
-        <article class="metric-card"><div class="metric-label"><span data-i18n="mappedRecords">MAPPED RECORDS</span><span class="metric-icon aqua">⌖</span></div><div id="metric-records" class="metric-value">0</div><div class="metric-foot"><span class="metric-bullet aqua-bullet"></span><span data-i18n="visibleLayers">Across visible layers</span></div></article>
-        <article class="metric-card"><div class="metric-label"><span data-i18n="activeLayers">ACTIVE LAYERS</span><span class="metric-icon violet">▱</span></div><div id="metric-layers" class="metric-value">0</div><div class="metric-foot"><span class="metric-bullet violet-bullet"></span><span data-i18n="onMap">Currently on map</span></div></article>
-        <article class="metric-card"><div class="metric-label"><span data-i18n="highestIntensity">HIGHEST INTENSITY</span><span class="metric-icon orange">↗</span></div><div id="metric-intensity" class="metric-value">—</div><div class="metric-foot"><span class="metric-bullet orange-bullet"></span><span data-i18n="singlePoint">Single mapped record</span></div></article>
-        <article class="metric-card"><div class="metric-label"><span data-i18n="dataCoverage">DATA COVERAGE</span><span class="metric-icon blue">◷</span></div><div id="metric-coverage" class="metric-value">—</div><div class="metric-foot"><span class="metric-bullet blue-bullet"></span><span data-i18n="dateRange">Date range in selection</span></div></article>
-      </section>
-
+      <div id="dashboard-layout" class="dashboard-layout">
       <section id="window-map" class="map-panel panel window-panel" data-window-id="map">
         <div class="panel-heading map-heading">
           <div><div class="eyebrow" data-i18n="geospatialView">GEOSPATIAL VIEW</div><h2 data-i18n="incidentHeatmap">Incident heat map</h2><p data-i18n="sharedViewport">Shared viewport · synced zoom · OpenStreetMap</p></div>
@@ -116,6 +110,20 @@
         </div>
         <button class="resize-handle" type="button" data-resize-handle="map" data-i18n-aria-label="resizeWindow" aria-label="Resize map window" title="Drag to resize"></button>
       </section>
+
+      <button id="dock-splitter" class="dock-splitter" type="button" role="separator" aria-orientation="vertical" aria-controls="dashboard-dock" aria-valuemin="280" aria-valuemax="520" aria-valuenow="360" tabindex="0" data-i18n-title="resizeDock" data-i18n-aria-label="resizeDock" aria-label="Resize side panel" title="Resize side panel"></button>
+
+      <aside id="dashboard-dock" class="panel-dock" data-i18n-aria-label="dashboardPanels" aria-label="Dashboard panels">
+        <section id="window-metrics" class="panel metrics-window window-panel" data-window-id="metrics">
+          <div class="panel-heading compact-heading"><h2 data-i18n="summaryMetrics">Summary metrics</h2><button class="window-close-button" type="button" data-close-window="metrics" data-i18n-title="closeWindow" data-i18n-aria-label="closeWindow" aria-label="Close metrics window" title="Close window">×</button></div>
+          <div class="metrics-grid">
+            <article class="metric-card"><div class="metric-label"><span data-i18n="mappedRecords">MAPPED RECORDS</span><span class="metric-icon aqua">⌖</span></div><div id="metric-records" class="metric-value">0</div><div class="metric-foot"><span class="metric-bullet aqua-bullet"></span><span data-i18n="visibleLayers">Across visible layers</span></div></article>
+            <article class="metric-card"><div class="metric-label"><span data-i18n="activeLayers">ACTIVE LAYERS</span><span class="metric-icon violet">▱</span></div><div id="metric-layers" class="metric-value">0</div><div class="metric-foot"><span class="metric-bullet violet-bullet"></span><span data-i18n="onMap">Currently on map</span></div></article>
+            <article class="metric-card"><div class="metric-label"><span data-i18n="highestIntensity">HIGHEST INTENSITY</span><span class="metric-icon orange">↗</span></div><div id="metric-intensity" class="metric-value">—</div><div class="metric-foot"><span class="metric-bullet orange-bullet"></span><span data-i18n="singlePoint">Single mapped record</span></div></article>
+            <article class="metric-card"><div class="metric-label"><span data-i18n="dataCoverage">DATA COVERAGE</span><span class="metric-icon blue">◷</span></div><div id="metric-coverage" class="metric-value">—</div><div class="metric-foot"><span class="metric-bullet blue-bullet"></span><span data-i18n="dateRange">Date range in selection</span></div></article>
+          </div>
+          <button class="resize-handle" type="button" data-resize-handle="metrics" data-i18n-aria-label="resizeWindow" aria-label="Resize metrics window" title="Drag to resize"></button>
+        </section>
 
       <div class="lower-grid">
         <section id="window-analysis" class="panel analysis-panel window-panel" data-window-id="analysis">
@@ -139,6 +147,8 @@
         <section id="window-layers" class="panel layers-panel window-panel" data-window-id="layers"><div class="panel-heading compact-heading"><div><div class="eyebrow" data-i18n="mapContents">MAP CONTENTS</div><h2><span data-i18n="mapLayers">Map layers</span> <span id="layer-total" class="inline-count">0</span></h2></div><div class="panel-heading-actions"><button id="clear-layers-button" class="text-button" type="button" data-i18n="clearAll">Clear all</button><button class="window-close-button" type="button" data-close-window="layers" data-i18n-title="closeWindow" data-i18n-aria-label="closeWindow" aria-label="Close layers window" title="Close window">×</button></div></div><div id="layer-list" class="layer-list empty-note" data-i18n="noLayers">Add a data layer to start exploring.</div><div class="fusion-note"><span>⤢</span><span data-i18n="fusionHint">Select two or more layers to combine their records into one map layer.</span></div><button class="resize-handle" type="button" data-resize-handle="layers" data-i18n-aria-label="resizeWindow" aria-label="Resize layers window" title="Drag to resize"></button></section>
         <section id="window-category" class="panel chart-panel window-panel" data-window-id="category"><div class="panel-heading compact-heading"><div><div class="eyebrow" data-i18n="distribution">DISTRIBUTION</div><h2 data-i18n="categoryBreakdown">Category breakdown</h2></div><div class="panel-heading-actions"><span class="chart-badge" data-i18n="byRecords">BY RECORDS</span><button class="window-close-button" type="button" data-close-window="category" data-i18n-title="closeWindow" data-i18n-aria-label="closeWindow" aria-label="Close category chart" title="Close window">×</button></div></div><div class="chart-box"><canvas id="category-chart"></canvas><div id="category-empty" class="chart-empty" data-i18n="chartEmpty">Add mapped data to see the breakdown.</div></div><div id="category-legend" class="chart-legend"></div><button class="resize-handle" type="button" data-resize-handle="category" data-i18n-aria-label="resizeWindow" aria-label="Resize category chart" title="Drag to resize"></button></section>
         <section id="window-timeline" class="panel chart-panel window-panel" data-window-id="timeline"><div class="panel-heading compact-heading"><div><div class="eyebrow" data-i18n="temporalPattern">TEMPORAL PATTERN</div><h2 data-i18n="activityOverTime">Activity over time</h2></div><div class="panel-heading-actions"><span class="chart-badge" data-i18n="byMonth">BY MONTH</span><button class="window-close-button" type="button" data-close-window="timeline" data-i18n-title="closeWindow" data-i18n-aria-label="closeWindow" aria-label="Close timeline window" title="Close window">×</button></div></div><div class="chart-box"><canvas id="timeline-chart"></canvas><div id="timeline-empty" class="chart-empty" data-i18n="timelineEmpty">Map a date column to explore activity over time.</div></div><button class="resize-handle" type="button" data-resize-handle="timeline" data-i18n-aria-label="resizeWindow" aria-label="Resize timeline chart" title="Drag to resize"></button></section>
+      </div>
+      </aside>
       </div>
       <footer class="footer"><span data-i18n="footerLocal">TuniHeat · Local-first spatial analysis</span><span><span class="footer-dot"></span><span data-i18n="osmAttribution">Map tiles © OpenStreetMap contributors</span></span></footer>
     </main>

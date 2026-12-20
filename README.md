@@ -29,7 +29,7 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The server binds to loopbac
 - Customize each layer's opacity, red/blue/green/black colour ramp, heat radius, and blur; styling is persisted locally.
 - Filter the map, metrics, and charts by type/category, date, intensity, or source layer. Add multiple filters, turn each on or off, and combine active filters.
 - Identify and focus the densest filtered area; the hotspot is an estimate based on point density and average intensity at a fixed map resolution, not an official risk assessment.
-- Resize and close dashboard panels individually, or manage all panels from the Windows menu.
+- Keep the map large beside a scrollable panel dock (right in English/French, left in Arabic); resize the dock and individual panels, and manage visibility from the Windows menu.
 - Explore incident totals, category breakdowns, and a time-series chart.
 - Switch the interface between English, French, and Arabic (RTL).
 - Data is processed and stored locally. OSM tiles and Leaflet are currently fetched from the internet; replace the tile URL and vendor Leaflet locally when offline map support is added.
