@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a24">
+  <title>TuniHeat | Local Intelligence Workspace</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="TuniHeat home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><strong>TuniHeat</strong><small>LOCAL INTELLIGENCE</small></span>
+      </a>
+      <div class="sidebar-heading"><span data-i18n="workspace">WORKSPACE</span><span class="live-dot"></span></div>
+      <section class="upload-card">
+        <div class="section-title"><span class="section-icon">↑</span><h2 data-i18n="importData">Import data</h2></div>
+        <button id="dropzone" class="dropzone" type="button">
+          <span class="upload-glyph">↥</span>
+          <strong data-i18n="dropFiles">Drop files here</strong>
+          <span data-i18n="orBrowse">or browse your device</span>
+          <small data-i18n="fileTypes">XLSX · XLSM · CSV · up to 50 MB</small>
+        </button>
+        <input id="file-input" type="file" accept=".xlsx,.xlsm,.csv" multiple hidden>
+        <div id="upload-status" class="status-line" role="status"></div>
+      </section>
+      <section class="data-section">
+        <div class="section-title between"><h2 data-i18n="dataSources">Data sources</h2><span id="workbook-count" class="count-pill">0</span></div>
+        <div id="workbook-list" class="workbook-list empty-note" data-i18n="noWorkbooks">Your imported workbooks will appear here.</div>
+      </section>
+      <section class="transform-section">
+        <div class="section-title"><span class="section-icon small">⌘</span><h2 data-i18n="prepareSheet">Prepare a sheet</h2></div>
+        <div class="source-heading">
+          <label class="field-label" for="workbook-select" data-i18n="activeWorkbook">Active workbook</label>
+          <button id="upload-another-button" class="source-upload-button" type="button"><span>＋</span><span data-i18n="uploadAnother">Upload another</span></button>
+        </div>
+        <select id="workbook-select" class="control"><option value="">Select a workbook</option></select>
+        <label class="field-label" for="sheet-select" data-i18n="worksheet">Worksheet</label>
+        <select id="sheet-select" class="control" disabled><option value="">Select a sheet</option></select>
+        <div class="header-row-field">
+          <label class="field-label" for="header-row" data-i18n="titleRow">Column title row</label>
+          <div class="inline-control"><input id="header-row" class="control" type="number" min="1" value="1"><button id="preview-button" class="icon-button" type="button" title="Refresh preview">↻</button></div>
+        </div>
+        <div class="field-grid">
+          <label class="field-label span-two" for="latitude-select" data-i18n="latitude">Latitude</label>
+          <select id="latitude-select" class="control span-two" disabled><option value="">Choose a column</option></select>
+          <label class="field-label span-two" for="longitude-select" data-i18n="longitude">Longitude</label>
+          <select id="longitude-select" class="control span-two" disabled><option value="">Choose a column</option></select>
+          <label class="field-label" for="intensity-select" data-i18n="weightOptional">Intensity / weight</label>
+          <select id="intensity-select" class="control" disabled><option value="">Use equal weight</option></select>
+          <label class="field-label" for="category-select" data-i18n="categoryOptional">Category</label>
+          <select id="category-select" class="control" disabled><option value="">No category</option></select>
+          <label class="field-label" for="date-select" data-i18n="dateOptional">Date / time</label>
+          <select id="date-select" class="control" disabled><option value="">No date</option></select>
+        </div>
+        <div id="preview-wrap" class="preview-wrap hidden">
+          <div class="preview-heading"><span data-i18n="sheetPreview">Sheet preview</span><span id="preview-size"></span></div>
+          <div class="table-scroll"><table id="preview-table"></table></div>
+        </div>
+        <label class="field-label" for="layer-name" data-i18n="layerName">Layer name</label>
+        <input id="layer-name" class="control" type="text" maxlength="100" placeholder="e.g. Incidents — Tunis">
+        <button id="add-layer-button" class="primary-button full-width" type="button" disabled><span>＋</span><span data-i18n="addToMap">Add layer to map</span></button>
+        <div id="transform-status" class="status-line" role="status"></div>
+      </section>
+      <div class="sidebar-foot"><span class="lock-icon">◇</span><span data-i18n="localStorage">Data stored on this device</span><span class="api-state"><i></i><span data-i18n="local">LOCAL</span></span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow" data-i18n="overview">SPATIAL OPERATIONS / OVERVIEW</div><h1 data-i18n="dashboard">Analysis dashboard</h1></div>
+        <div class="top-actions">
+          <div class="connection"><i></i><span data-i18n="localSession">Local session</span></div>
+          <label class="language-switch" for="language-select"><span>文</span><select id="language-select" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">عربي</option></select></label>
+        </div>
+      </header>
+
+      <section class="metrics-grid" aria-label="Summary metrics">
+        <article class="metric-card"><div class="metric-label"><span data-i18n="mappedRecords">MAPPED RECORDS</span><span class="metric-icon aqua">⌖</span></div><div id="metric-records" class="metric-value">0</div><div class="metric-foot"><span class="metric-bullet aqua-bullet"></span><span data-i18n="visibleLayers">Across visible layers</span></div></article>
+        <article class="metric-card"><div class="metric-label"><span data-i18n="activeLayers">ACTIVE LAYERS</span><span class="metric-icon violet">▱</span></div><div id="metric-layers" class="metric-value">0</div><div class="metric-foot"><span class="metric-bullet violet-bullet"></span><span data-i18n="onMap">Currently on map</span></div></article>
+        <article class="metric-card"><div class="metric-label"><span data-i18n="highestIntensity">HIGHEST INTENSITY</span><span class="metric-icon orange">↗</span></div><div id="metric-intensity" class="metric-value">—</div><div class="metric-foot"><span class="metric-bullet orange-bullet"></span><span data-i18n="singlePoint">Single mapped record</span></div></article>
+        <article class="metric-card"><div class="metric-label"><span data-i18n="dataCoverage">DATA COVERAGE</span><span class="metric-icon blue">◷</span></div><div id="metric-coverage" class="metric-value">—</div><div class="metric-foot"><span class="metric-bullet blue-bullet"></span><span data-i18n="dateRange">Date range in selection</span></div></article>
+      </section>
+
+      <section class="map-panel panel">
+        <div class="panel-heading map-heading">
+          <div><div class="eyebrow" data-i18n="geospatialView">GEOSPATIAL VIEW</div><h2 data-i18n="incidentHeatmap">Incident heat map</h2><p data-i18n="sharedViewport">Shared viewport · synced zoom · OpenStreetMap</p></div>
+          <div class="map-actions">
+            <label class="opacity-control"><span data-i18n="opacity">Global opacity</span><input id="opacity-slider" type="range" min="0" max="100" value="100"><b id="opacity-label">100%</b></label>
+            <button id="fuse-button" class="secondary-button" type="button" disabled><span>⤢</span><span data-i18n="fuseLayers">Fuse visible layers</span></button>
+            <button id="fit-button" class="icon-button large" type="button" title="Fit all layers">⛶</button>
+          </div>
+        </div>
+        <div class="map-stage"><div id="map"></div><div id="map-fallback" class="map-fallback hidden"><span>⌖</span><strong data-i18n="mapOffline">Map library unavailable</strong><small data-i18n="mapOnlineHint">Connect to the internet to load the OpenStreetMap view.</small></div>
+          <div id="map-empty" class="map-empty"><div class="empty-crosshair">⌖</div><strong data-i18n="mapEmptyTitle">Your map is ready</strong><span data-i18n="mapEmptyText">Import a workbook, map its coordinate columns, and add your first layer.</span></div>
+          <div class="map-legend"><div class="legend-title"><span class="legend-dot"></span><span data-i18n="intensityLegend">INCIDENT INTENSITY</span></div><div class="legend-gradient"></div><div class="legend-scale"><span data-i18n="lower">LOWER</span><span data-i18n="higher">HIGHER</span></div></div>
+          <div id="zoom-indicator" class="zoom-indicator">Z 6</div>
+        </div>
+      </section>
+
+      <div class="lower-grid">
+        <section class="panel layers-panel"><div class="panel-heading compact-heading"><div><div class="eyebrow" data-i18n="mapContents">MAP CONTENTS</div><h2><span data-i18n="mapLayers">Map layers</span> <span id="layer-total" class="inline-count">0</span></h2></div><button id="clear-layers-button" class="text-button" type="button" data-i18n="clearAll">Clear all</button></div><div id="layer-list" class="layer-list empty-note" data-i18n="noLayers">Add a data layer to start exploring.</div><div class="fusion-note"><span>⤢</span><span data-i18n="fusionHint">Select two or more layers to combine their records into one map layer.</span></div></section>
+        <section class="panel chart-panel"><div class="panel-heading compact-heading"><div><div class="eyebrow" data-i18n="distribution">DISTRIBUTION</div><h2 data-i18n="categoryBreakdown">Category breakdown</h2></div><span class="chart-badge" data-i18n="byRecords">BY RECORDS</span></div><div class="chart-box"><canvas id="category-chart"></canvas><div id="category-empty" class="chart-empty" data-i18n="chartEmpty">Add mapped data to see the breakdown.</div></div><div id="category-legend" class="chart-legend"></div></section>
+        <section class="panel chart-panel timeline-panel"><div class="panel-heading compact-heading"><div><div class="eyebrow" data-i18n="temporalPattern">TEMPORAL PATTERN</div><h2 data-i18n="activityOverTime">Activity over time</h2></div><span class="chart-badge" data-i18n="byMonth">BY MONTH</span></div><div class="chart-box"><canvas id="timeline-chart"></canvas><div id="timeline-empty" class="chart-empty" data-i18n="timelineEmpty">Map a date column to explore activity over time.</div></div></section>
+      </div>
+      <footer class="footer"><span data-i18n="footerLocal">TuniHeat · Local-first spatial analysis</span><span><span class="footer-dot"></span><span data-i18n="osmAttribution">Map tiles © OpenStreetMap contributors</span></span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
